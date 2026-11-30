@@ -20,6 +20,18 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: '/mmorello',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+        ],
+      },
+      {
+        source: '/mmorello/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+        ],
+      },
     ]
   },
 }
