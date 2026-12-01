@@ -1,0 +1,1 @@
+function e(e){return new Worker(`/mmorello-static/assets/solver.worker-Dv_5PpGW.js`,{type:`module`,name:e?.name})}export{e as default};

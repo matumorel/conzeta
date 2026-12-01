@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import { PortfolioShell } from '@/components/mmorello/PortfolioShell'
 
 export const metadata: Metadata = {
-  title: 'Mateo Morello | Process Automation, Applied AI & Financial Analysis',
+  title: 'Mesa Financiera | Mateo Morello',
   description:
-    'Interactive portfolio featuring live prototypes in bank-to-ERP reconciliation, CapEx investment valuation (DCF/IRR), and automated financial statement auditing.',
+    'Tres herramientas financieras interactivas para analizar crédito PyME, estructurar financiamiento de proyectos y gestionar tesorería.',
   robots: {
     index: false,
     follow: false,
@@ -18,5 +17,14 @@ export const metadata: Metadata = {
 }
 
 export default function MateoMorelloPortfolioPage() {
-  return <PortfolioShell />
+  return (
+    <main aria-label="Mesa Financiera" style={{ minHeight: '100dvh' }}>
+      <iframe
+        title="Mesa Financiera — herramientas de análisis financiero"
+        src="/mmorello-static/index.html"
+        loading="eager"
+        style={{ display: 'block', width: '100%', height: '100dvh', border: 0 }}
+      />
+    </main>
+  )
 }
