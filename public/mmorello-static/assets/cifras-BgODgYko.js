@@ -1,1 +1,0 @@
-import{t as e}from"./manifest-DRlLkc-e.js";import{t}from"./manifest-U8mw-O-s.js";import{t as n}from"./manifest-D1nPp4Ns.js";function r(r){return{credito:e.cifraDestacada(r),financiamiento:t.cifraDestacada(r),tesoreria:n.cifraDestacada(r)}}export{r as cifras};
