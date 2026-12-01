@@ -1,0 +1,1 @@
+var e=`/mmorello-static/assets/highs-DJjroKmQ.wasm`;export{e as default};
