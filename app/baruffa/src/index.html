@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>Revisión privada de proyectos · gPro Engineering</title>
+<!--LICENSE-->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand" aria-label="gPro Engineering">
+      <svg viewBox="0 0 40 40" width="38" height="38" fill="currentColor" aria-hidden="true">
+        <path d="M20 1 37 10.5 30.8 14 20 8 9.2 14 9.2 26 20 32 30.8 26v-5.7L37 16.8V30L20 39 3 30V10.5Z"/>
+        <path d="M20 12 27.3 16.1 20 20.1v8L13 24.2v-8.3Z"/><path d="M22.5 21.6 28.3 18.4v6.1l-5.8 3.3Z"/>
+      </svg>
+      <span><b>gPro</b> Engineering</span>
+    </div>
+    <nav aria-label="Área">
+      <button id="allNav" class="current" aria-current="page"><i data-icon="layers"></i>Proyectos</button>
+      <button id="starNav"><i data-icon="star"></i>Destacados <span id="starCount"></span></button>
+    </nav>
+    <div class="headEnd">
+      <span class="privacy"><i data-icon="lock"></i>Revisión privada</span>
+      <button id="help" class="iconOnly" aria-label="Cómo revisar" title="Cómo revisar"><i data-icon="help"></i></button>
+      <span class="avatar" title="Gianluca Baruffato">GB</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Abrí este archivo en un navegador con JavaScript para revisar los proyectos.</noscript>
+  <div class="intro">
+    <div>
+      <h1>Revisión de proyectos</h1>
+      <p id="introText">Marcá los proyectos con NDA y aprobá los que puedan formar parte del portfolio.</p>
+    </div>
+    <div class="anchor">
+      <button class="primary" id="export" aria-expanded="false" aria-controls="files"><i data-icon="download"></i>Exportar revisión<i data-icon="down"></i></button>
+      <div class="menu" id="files" hidden>
+        <button id="json"><i data-icon="download"></i><span>Guardar revisión completa<small>Archivo JSON para devolver o retomar</small></span></button>
+        <button id="csv"><i data-icon="sheet"></i><span>Lista de aprobados<small>CSV sin notas, imágenes ni rutas</small></span></button>
+        <button id="load"><i data-icon="upload"></i><span>Importar revisión<small>Abrir un archivo JSON guardado</small></span></button>
+      </div>
+      <input type="file" accept=".json,application/json" id="loadFile" hidden>
+    </div>
+  </div>
+  <p id="storageWarning" role="alert" hidden>No se pudo guardar en este navegador. Exportá la revisión completa antes de cerrar.</p>
+  <section class="summary" aria-label="Estado de revisión">
+    <div id="tabs"></div>
+    <div id="progress"><span id="counter"></span><progress value="0" max="179" aria-label="Avance de revisión"></progress></div>
+  </section>
+  <section class="toolbar" aria-label="Buscar y filtrar">
+    <div class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Buscar proyecto por nombre o código" placeholder="Buscar por nombre o código…" autocomplete="off"><kbd>/</kbd></div>
+    <label class="select"><i data-icon="box"></i><span id="catText">Todas las especialidades</span><i data-icon="down"></i>
+      <select aria-label="Especialidad" id="cat">
+        <option value="">Todas las especialidades</option><option value="calculo">Cálculo estructural</option>
+        <option value="diseno">Diseño mecánico</option><option value="simulacion">Simulación</option>
+      </select>
+    </label>
+    <div class="anchor">
+      <button class="outline" id="filter" aria-controls="filters" aria-expanded="false"><i data-icon="sliders"></i>Filtros<span id="filterCount" hidden></span></button>
+      <div class="menu" id="filters" hidden>
+        <label>Colección<select id="collection"><option value="">Todas las carpetas</option><option value="main">Fiverr</option><option value="shared">Proyectos compartidos</option></select></label>
+        <label>Material<select id="kind"><option value="">Todas las fuentes</option><option>PDF</option><option>Modelo 3D</option><option>Imagen</option><option>Documento</option><option>Malla</option><option>Sin captura</option></select></label>
+        <label><input type="checkbox" id="risk">Indicios de confidencialidad</label>
+        <label><input type="checkbox" id="ref">Material de referencia</label>
+        <div class="spread"><button class="link" id="clearExtra">Limpiar</button><button class="primary compact" id="apply">Listo</button></div>
+      </div>
+    </div>
+    <label class="select sort" title="Ordenar"><i data-icon="sort"></i><span id="orderText">Vista general</span><i data-icon="down"></i>
+      <select id="order" aria-label="Ordenar">
+        <option value="default">Vista general</option><option value="id">Por código</option><option value="title">Nombre A–Z</option><option value="rank">Mayor puntaje</option>
+      </select>
+    </label>
+    <div class="switch" role="group" aria-label="Presentación">
+      <button id="grid" aria-label="Cuadrícula" title="Cuadrícula" aria-pressed="true"><i data-icon="grid"></i></button>
+      <button id="list" aria-label="Lista" title="Lista" aria-pressed="false"><i data-icon="list"></i></button>
+    </div>
+  </section>
+  <div id="results" class="spread" hidden><span id="count" aria-live="polite"></span><button class="link" id="clear">Limpiar filtros</button></div>
+  <section id="projects" aria-label="Proyectos"></section>
+  <section id="empty" hidden></section>
+  <footer><span id="foot"></span><span id="saved"><i data-icon="check"></i>Guardado en este navegador</span></footer>
+</main>
+<dialog id="detail" aria-label="Revisar proyecto"></dialog>
+<dialog id="info" aria-labelledby="infoTitle"></dialog>
+<dialog id="zoom" aria-label="Captura ampliada"></dialog>
+<div id="feedback" hidden><span id="message" role="status"></span><button id="undo">Deshacer</button></div>
+<script id="catalogue" type="application/json">__PROJECTS__</script>
+<script id="images" type="application/json">__IMAGES__</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
