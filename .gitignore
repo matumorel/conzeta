@@ -21,3 +21,6 @@ rad.json
 *.flf
 #Test results file
 TestResults.xml
+app/baruffa/private/
+app/baruffa/tmp/
+app/Web barufa/
