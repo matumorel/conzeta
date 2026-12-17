@@ -27,11 +27,20 @@ canvas:active{cursor:grabbing}
 #views{left:50%;top:20px;transform:translateX(-50%);gap:2px}
 #views button,.tools button{border:none;background:none;font-weight:550;min-height:36px}
 #views button[aria-pressed=true]{background:var(--ink);color:white}
+#views button,.axle-choice button{transition:transform .15s ease}
 .tools{flex-direction:column;top:50%;right:clamp(14px,2.4vw,35px);transform:translateY(-50%);gap:3px}
 .tools button{width:38px;min-height:38px;padding:0}
 #hint,.mode-caption{display:flex;align-items:center;gap:7px;position:absolute;bottom:18px;left:clamp(14px,2.4vw,35px);font-size:13px;font-weight:500;color:#192633;transition:opacity .25s;pointer-events:none}
 #hint{left:auto;right:clamp(14px,2.4vw,35px)}
 .mode-caption:not(:empty){background:rgba(255,255,255,.91);border-radius:8px;padding:8px 13px;max-width:65%}
+#carSettings,.axle-choice,#carSettings label{display:flex;align-items:center;justify-content:center}
+#carSettings{gap:20px;padding:11px 12px 0}
+.axle-choice{padding:3px;border-radius:11px;background:#e8edf1;gap:2px}
+.axle-choice button{border:0;background:none;min-height:34px;font-size:13px;border-radius:8px}
+.axle-choice button[aria-pressed=true]{background:var(--ink);color:white}
+#carSettings label{gap:8px;cursor:pointer;font-size:14px;font-weight:550;min-height:40px}
+#pivot{width:18px;height:18px;margin:0}
+#carSettings:not([hidden])+#controls{padding-top:10px}
 #loader{position:absolute;inset:0;display:flex;gap:16px;justify-content:center;align-items:center;flex-direction:column;background:#d0d5da;text-align:center;padding:20px}
 #controls{padding:19px clamp(20px,5vw,100px) 9px;justify-content:center;gap:clamp(24px,4vw,72px)}
 .transport{gap:9px}
@@ -63,7 +72,7 @@ dialog::backdrop{background:#111822bb;backdrop-filter:blur(5px)}
 video{width:100%;aspect-ratio:16/9;display:block;background:#111}
 noscript{position:absolute;top:50%;width:100%;text-align:center}
 @media(hover:hover){
- button:not(:disabled):hover,#views button:not([aria-pressed=true]):hover,.tools button:hover{background:#e7ecf1}
+ button:not(:disabled,[aria-pressed=true]):hover,#views button:not([aria-pressed=true]):hover,.tools button:hover{background:#e7ecf1}
  #playback:hover{background:#324251}
 }
 @media(max-width:780px){
@@ -82,8 +91,12 @@ noscript{position:absolute;top:50%;width:100%;text-align:center}
  .top-actions{gap:5px}
  .top-actions span{display:none}
  #openVideo,#fullscreen,#share{width:40px;padding:0}
- #views{top:11px;max-width:calc(100% - 18px);width:410px;padding:3px;gap:0;border-radius:11px}
- #views button{font-size:clamp(11px,3.1vw,13px);padding:0 5px;flex:1 1 auto;min-height:40px}
+ #views{top:11px;max-width:calc(100% - 14px);width:466px;padding:3px;gap:0;border-radius:11px}
+ #views button{font-size:clamp(11px,3.1vw,13px);padding:0 3px;flex:1 1 auto;min-height:40px}
+ #carSettings{gap:12px;padding:8px 5px 0}
+ #carSettings button{font-size:12px;min-height:38px;padding:0 9px}
+ #carSettings label{font-size:13px;gap:5px}
+ #carSettings:not([hidden])+#controls{padding-top:4px}
  .tools{top:auto;bottom:12px;right:12px;transform:none;flex-direction:row;gap:0;padding:2px}
  .tools button{width:41px;min-height:41px}
  #hint,.mode-caption{bottom:24px;font-size:11px;left:12px;right:auto}
@@ -104,18 +117,39 @@ noscript{position:absolute;top:50%;width:100%;text-align:center}
  .top-actions{gap:5px}
  #openVideo,#share{padding:0;width:42px}
  #views{left:10px;top:7px;transform:none;width:auto}
- #views button{font-size:12px;padding:0 9px;min-height:33px}
+ #views button{font-size:12px;padding:0 7px;min-height:33px}
+ #carSettings{position:absolute;top:57px;left:10px;z-index:1;padding:0;gap:5px}
+ #carSettings button{font-size:11px;padding:0 9px;min-height:30px}
+ #carSettings label{background:#fafbfc;border-radius:9px;padding:0 9px;font-size:12px;min-height:36px}
  .tools{right:10px;bottom:9px;top:auto;transform:none;flex-direction:column}
  .tools button{min-height:34px;width:34px}
  #controls{display:flex;gap:16px;padding:8px 16px}
  .transport button{min-height:40px;padding:0 10px}
  .mode-caption{font-size:11px;bottom:8px;left:9px}
 }
-@media(max-width:365px){.identity img{display:none}.top-actions{gap:4px}}
-@media(max-height:520px) and (max-width:590px) and (orientation:landscape){
+@media(max-width:365px){
+ .identity img{display:none}
+ .top-actions{gap:4px}
+ #views button{letter-spacing:-.2px;padding:0 2px}
+ #carSettings{gap:7px}
+ #carSettings button{padding:0 7px}
+ #controls{padding-left:10px;padding-right:10px;gap:4px 6px}
+ .transport button{font-size:12px;padding:0 5px}
+ .transport button svg{width:14px}
+}
+@media(max-height:520px) and (max-width:649px) and (orientation:landscape){
  #views{max-width:calc(100% - 160px)}
- #views button{font-size:11px;padding:0 5px}
+ #views button{font-size:11px;padding:0 3px;flex:1}
  #controls{gap:7px;padding:5px 8px}
  .transport button{padding:0 6px}
  .rate select{padding:0 3px}
+}
+@media(max-height:520px) and (max-width:485px) and (orientation:landscape){
+ #views{max-width:calc(100% - 67px);width:360px}
+ #views button{font-size:10.5px;padding:0 1px;letter-spacing:-.2px}
+ header .top-actions{flex-direction:column}
+ .tools{right:8px;bottom:7px}
+ .transport button{font-size:11px}
+ .transport button:not(#playback) svg{display:none}
+ .rate select{font-size:12px}
 }

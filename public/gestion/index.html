@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Gestión · Elevador de tijera</title>
+<link rel="icon" href="/elevador/assets/icono.svg">
+<link rel="stylesheet" href="/gestion/estilo.css">
+<script defer src="/gestion/panel.js"></script>
+</head>
+<body>
+<section id="login">
+ <form id="access" class="paper" method="post">
+  <div class="brand"><img src="/elevador/assets/icono.svg" alt=""><div>Elevador de tijera<small>A00 &nbsp; / &nbsp; REVISIÓN 2</small></div></div>
+  <h1>Gestión del proyecto</h1>
+  <label>Usuario<input id="username" name="username" autocomplete="username" required maxlength="256" autocapitalize="none" spellcheck="false"></label>
+  <label>Contraseña<input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+  <p class="error" role="alert" id="loginError"></p>
+  <button class="primary" type="submit">Ingresar</button>
+  <button id="recover" type="button" hidden>Archivar copia ilegible y volver a la base inicial</button>
+  <a href="/elevador/">Ver el modelo 3D público</a>
+ </form>
+</section>
+<div id="app" hidden>
+ <aside>
+  <div class="brand"><img src="/elevador/assets/icono.svg" alt=""><div>Elevador de tijera<small>A00 &nbsp; / &nbsp; REVISIÓN 2</small></div></div>
+  <nav id="nav" aria-label="Gestión"></nav>
+  <div class="base"><a class="navbtn" id="go3d" href="/elevador/" target="_blank" rel="noopener">Visor 3D</a><button class="navbtn" id="logout">Cerrar sesión</button></div>
+ </aside>
+ <main>
+  <header>
+   <span id="storage"></span>
+   <div class="row">
+    <button id="sync" title="Actualizar datos" aria-label="Actualizar datos"></button>
+    <button id="export">Exportar Excel</button>
+    <button id="backup" aria-label="Copias de seguridad" title="Copias de seguridad"></button>
+   </div>
+  </header>
+  <div id="content">
+   <div id="persist"></div>
+   <div class="title"><h1 id="heading"></h1><div id="tools" class="row"></div></div>
+   <div id="summary"></div>
+   <div id="filters"></div>
+   <section id="results"></section>
+  </div>
+ </main>
+</div>
+<dialog id="modal"><div class="head"><h2 id="modalTitle"></h2><button type="button" id="close" aria-label="Cerrar"></button></div><div id="body"></div><p id="dialogError" role="alert" class="error"></p></dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

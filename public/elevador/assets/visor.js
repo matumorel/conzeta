@@ -423,6 +423,12 @@ async function ensamblar(T,modelo){
  const norm=a=>Math.hypot(...a),arg=a=>Math.atan2(a[1],a[0]);
  const rot=(v,t)=>[v[0]*Math.cos(t)-v[1]*Math.sin(t),v[0]*Math.sin(t)+v[1]*Math.cos(t)];
  const L=norm(sub(C,A)),M=norm(sub(C,B)),fi=arg(sub(C,A)),be=arg(sub(C,B)),delta=sub(R,B);
+ // At the parallel-arm pose the two horizontal offsets in the STEP
+ // add up to the span between A and B. The thread end is then inside P05.
+ const axis09=Math.asin(modelo.parts[18][1][4]);
+ const axis10=Math.asin(modelo.parts[6][1][4]);
+ const maxRun=rot(sub(C,A),-axis09)[0]-rot(sub(C,B),-axis10)[0]-(B[0]-A[0]);
+ const center08=[510.46037-originZ,5.5];
  for(let i=0;i<modelo.parts.length;i++){
   const [k,m]=modelo.parts[i],j=i<58?+(i>=29):+(i<63||(i>=69&&i<=74)), h=levels[j],id=i%29;
   let owner=h.side,mat=i<58?looks[id]:i>=74?acero:k==="29"?oscuro:pintura;
@@ -445,12 +451,12 @@ async function ensamblar(T,modelo){
  function rigid(g,a,b,theta){
   const p=sub(b,rot(a,theta));g.position.x=p[0];g.position.y=p[1];g.rotation.z=theta;
  }
- const cut=lista[1].material.clone(),plane=new T.Plane();
- cut.clippingPlanes=[plane];cut.side=T.DoubleSide;
+ const cut=pintura.clone(),nutCut=bronce.clone(),plane=new T.Plane();
+ for(const mat of [cut,nutCut]){mat.clippingPlanes=[plane];mat.side=T.DoubleSide}
  let frame;
- function mover(t,withCar=false,open=false,asCAD=false){
+ function mover(t,withCar=false,open=false,asCAD=false,fold=0){
   // The two circles with radii equal to the STEP link lengths close the planar linkage.
-  const run=asCAD?0:(1-t)*417.0;
+  const run=asCAD?0:(1-t)*maxRun;
   const b=plus(B,[run,0]),u=sub(b,A),D=norm(u),q=(L*L-M*M+D*D)/(2*D),alt=Math.sqrt(Math.max(0,L*L-q*q));
   const c=plus(A,rot([q,alt],arg(u)));
   const angle1=arg(sub(c,A))-fi,angle2=arg(sub(c,b))-be;
@@ -459,13 +465,23 @@ async function ensamblar(T,modelo){
   let pitch=Math.asin(22/norm(rr))-arg(rr);
   const base=pitch<0?[4.8,0]:[0,0];
   if(pitch<0)pitch=Math.asin(22/norm(sub(rr,base)))-arg(sub(rr,base));
-  const oy=-rot(base,pitch)[1],offset=-488;
+  let oy=-rot(base,pitch)[1];
+  // At the very bottom the radiused corner of P08 meets the floor before P07.
+  if(rot(center08,pitch)[1]+oy<5){
+   const dir=sub(rr,center08);
+   pitch=Math.asin((22-5)/norm(dir))-arg(dir);
+   oy=5-rot(center08,pitch)[1];
+  }
+  const offset=-488;
+  // P20, P21, P22 and P23 are attached to their respective side frames.
+  // The two rigid halves slide symmetrically; no part changes size.
+  const inset=withCar?175:Math.max(0,Math.min(1,fold))*400;
   const world=a=>plus(rot(a,pitch),[offset,oy]);
   const w=world(c),rw=world(rr),dx=world([0,60]),dy=world([-39,100]);
   raiz.rotation.z=pitch;raiz.position.set(offset,oy,0);
   for(let j=0;j<2;j++){
    const h=levels[j];
-   h.side.position.z=0;
+   h.side.position.z=(j?1:-1)*inset;
    rigid(h.armA,A,A,angle1);rigid(h.armB,B,b,angle2);
    rigid(h.shoe,C,c,asCAD?0:-pitch-Math.asin(.0244159459));
    rigid(h.roll,R,rr,-(rw[0]-200)/22-pitch);
@@ -478,14 +494,18 @@ async function ensamblar(T,modelo){
    rigid(h.shaft,[-39,100],[-39,100],twist);
    if(!j){
     plane.normal.set(.43*Math.sin(pitch),-.43*Math.cos(pitch),-1).normalize();
-    plane.constant=-plane.normal.dot(new T.Vector3(dx[0],dx[1],949.65))-2;
+    plane.constant=-plane.normal.dot(new T.Vector3(dx[0],dx[1],949.65-inset))-2;
     lista[1].material=open?cut:pintura;
+    lista[2].material=open?nutCut:bronce;
    }
   }
-  frame={x:w[0],height:w[1]+40,roll:rw,gear:dy,dy:dx,c:c,run,pitch,armA:angle1,armB:angle2,far:950};
+  frame={x:w[0],height:w[1]+40,roll:rw,gear:dy,dy:dx,c:c,run,pitch,armA:angle1,armB:angle2,far:950-inset};
   return frame;
  }
- return {root:raiz,parts:lista,mover,levels,get frame(){return frame}};
+ function pivotear(angulo){
+  for(const h of levels)rigid(h.shoe,C,frame.c,angulo-frame.pitch-Math.asin(.0244159459));
+ }
+ return {root:raiz,parts:lista,mover,levels,pivotear,get frame(){return frame}};
 }
 
 
@@ -589,22 +609,25 @@ function estudio(T,canvas,dark,film){
  cx.fillStyle=gr;cx.fillRect(0,0,128,128);
  const falloff=new T.CanvasTexture(darks),shadows=[];
  function soft(){
-  const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0x091021,transparent:true,depthWrite:false,map:falloff}));
+  const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0x091021,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,map:falloff}));
   m.rotation.x=-Math.PI/2;scene.add(m);shadows.push(m);
  }
  for(let i=0;i<14;i++)soft();
- function ambient(frame,auto,drop){
+ function ambient(frame,auto){
   const {x,height,roll,far}=frame;
   let k=0;
   function shade(xx,z,ww,hh,o){const m=shadows[k++];m.scale.set(ww,hh,1);m.position.set(xx,.05,z);m.material.opacity=o;m.visible=o>.002}
-  shade(x,0,auto?6000:2540,auto?3500:3010,auto?.86:.31);
-  shade(-513,0,410,2950,.105);
+  shade(auto?auto.x:x,0,auto?6000:2540,auto?3500:far*2+1110,auto?.86:.31);
+  shade(-513,0,410,far*2+1050,.105);
   for(const sign of [-1,1]){
    shade(-506,far*sign,297,290,.84);
    shade(roll[0],far*sign,186,185,.79);
    shade((roll[0]-510)/2,far*sign,1820,330,.38);
    shade(x,far*sign,1010,540,.13*(1-(height-200)/700));
-   for(const dir of [-1,1])shade(x+dir*1506.5,sign*945,518,447,auto?.76*Math.exp(-drop*.012):0);
+   for(const dir of [0,1]){
+    const a=auto?.axle[dir];
+    shade(a?.x??0,sign*(a?.z??0),518,447,a?.76*Math.exp(-a.drop*.012):0);
+   }
   }
  }
  let target,quad,post,cam2,uni;
@@ -655,7 +678,7 @@ function estudio(T,canvas,dark,film){
  let big=false;
  function draw(auto=false){
   if(auto!==big){
-   const a=auto?3040:1640;
+   const a=auto?3860:1640;
    Object.assign(key.shadow.camera,{left:-a,right:a,top:a,bottom:-a});key.shadow.camera.updateProjectionMatrix();big=auto;
   }
   if(!advanced){r.render(scene,cam);return}
@@ -675,54 +698,90 @@ async function displayLift(T,data,canvas,night=false,film=false){
  const {cam,scene}=env;
  scene.add(model.root);
  const rest=model.mover(0).height;
+ // Keep the car to scale while the lower end of the stroke passes under it.
+ const radius=322*1.15,halfBase=1310*1.15,bodyBottom=170*1.15,nearAxle=795,track=990;
+ let lo=0,hi=1;
+ for(let i=0;i<22;i++){
+  const mid=(lo+hi)/2;
+  if(model.mover(mid).height<bodyBottom)lo=mid;else hi=mid;
+ }
+ const contactX=model.mover(hi).x;
  let vehicle,body,wheels=[];
  function addCar(){
   vehicle=new T.Group();
-  body=carroceria(T);body.scale.set(1.15,rest/170,1.212);
+  body=carroceria(T);body.scale.set(1.15,1.15,1.212);
   vehicle.add(body);
   const w=rueda(T);
   for(const f of [-1,1])for(const z of [-1,1]){
-   const g=w.clone();g.scale.set(1.15,rest/170,1.205);g.rotation.y=z>0?0:Math.PI;
-   g.position.set(f*1506.5,322*rest/170,z*945);
+   const g=w.clone();g.scale.set(1.15,1.15,1.12);g.rotation.order='ZYX';g.rotation.y=z>0?0:Math.PI;
+   g.position.set(f*halfBase,radius,z*track);
    g.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;}});
    vehicle.add(g);wheels.push(g);
   }
   scene.add(vehicle);
+ }
+ function placeCar(f,axis,pivot){
+  // P14 and the car share a hinge. The planar contact equation for the
+  // wheel on the opposite axle determines the angle at each height.
+  const sign=axis==='trasero'?-1:1,offset=sign*nearAxle;
+  const over=Math.max(0,f.height-bodyBottom);
+  const d=halfBase+nearAxle,c=radius-bodyBottom+40;
+  const theta=over>0?sign*pivot*(Math.atan2(c,d)+Math.asin((over-c)/Math.hypot(c,d))):0;
+  const sn=Math.sin(theta),cs=Math.cos(theta);
+  const cx=over>0?f.x:contactX,cy=bodyBottom+over-40;
+  const x0=cx-offset*cs+(bodyBottom-40)*sn,y0=cy-offset*sn-(bodyBottom-40)*cs;
+  model.pivotear(theta);
+  vehicle.position.set(x0,y0,0);vehicle.rotation.z=theta;
+  const axle=[];
+  for(const wheel of wheels){
+   const x=wheel.position.x;
+   const lift=Math.max(0,y0+x*sn+radius*cs-radius);
+   const sag=56*(1-Math.exp(-lift/56));
+   wheel.position.y=radius-sag;
+   const drop=Math.max(0,lift-sag*cs),worldX=x0+x*cs-wheel.position.y*sn;
+   const travel=worldX-(contactX-offset+x);
+   wheel.rotation.z=-theta-travel/radius;
+   if(wheel.position.z>0)axle.push({x:worldX,z:track,drop});
+  }
+  return {x:x0-810*sn,y:y0+810*cs,angle:theta,axle};
  }
  const states={
   general:[-1.075,.437,3110,43,182,0],
   lateral:[-.065,.123,1620,12,235,931],
   motor:[-.46,.29,735,-291,123,930],
   apoyo:[.47,.27,843,0,0,950],
-  auto:[.49,.154,5990,0,858,0],
+  auto:[.32,.116,6210,0,858,0],
+  portatil:[-.72,.95,3790,45,66,0],
   cad:[-.88,.512,3450,0,245,0]
  };
  function pose(t,view,v=null,params={}){
-  const car=view==='auto',clip=view==='motor',cad=view==='cad';
+  const car=view==='auto',clip=view==='motor',cad=view==='cad',portable=view==='portatil';
   if(car&&!vehicle)addCar();
-  const f=model.mover(t,car,clip,cad);
+  const f=model.mover(t,car,clip,cad,portable?params.fold:0);
   if(vehicle)vehicle.visible=car;
-  const y=f.height-rest,drop=Math.max(0,y-56*(1-Math.exp(-y/56)));
-  if(car){
-   vehicle.position.x=f.x;
-   body.position.y=y;
-   for(const w of wheels)w.position.y=322*rest/170+drop;
-  }
-  env.ambient(f,car,drop);
+  const carPose=car?placeCar(f,params.axis,params.pivot??1):null;
+  if(car)f.car=carPose;
+  env.ambient(f,carPose);
   let [a,e,d,x,h,z]=v||states[view];
   if(!v){
    if(view==='apoyo'){x+=f.x;h+=f.height-63}
-   if(car){x+=f.x;h+=.39*y}
+   if(car){x=carPose.x;h=carPose.y+30}
    if(view==='lateral'){x+=f.x*.73;h+=.32*(f.height-380)}
    if(view==='general'||view==='cad'){x+=f.x*.56;h+=.27*(f.height-380)}
    if(clip){x-=t*65;h+=18*t}
-   if(view==='general' && cam.aspect<1.12){
+   if(portable){
+    h+=(f.height-135)*.42;x+=(f.x-102)*.35;
+    if(cam.aspect<1.12){a=-.14;e=1.05;d=3650*Math.max(1.3,.92/cam.aspect)}
+    else d*=Math.max(1.05,1.54/cam.aspect);
+    if(cam.aspect>1.12&&canvas?.clientHeight<370){h+=130;d*=1.10}
+   }else if(view==='general' && cam.aspect<1.12){
     const mix=Math.min(1,(1.12-cam.aspect)/.47);
     a+=.85*mix;e+=.54*mix;
     d*=Math.max(1.30, (1.65-.55*mix)/cam.aspect);
     h+=54*mix;
    }else d*=Math.max(1.06,1.63/cam.aspect);
    if(cam.aspect>2.4)d*=1.07;
+   if(car&&canvas?.clientHeight<300&&cam.aspect>1.6){h+=110;d*=1.045}
   }
   a+=params.yaw||0;e+=params.elev||0;d*=params.zoom||1;
   x+=params.px||0;h+=params.py||0;z+=params.pz||0;
@@ -742,14 +801,19 @@ async function displayLift(T,data,canvas,night=false,film=false){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
  const zero=()=>({yaw:0,elev:0,zoom:1,px:0,py:0,pz:0});
- const caption={general:'',lateral:'Brazos P09 y P10 con rodillo P13',motor:'Husillo P04 y tuerca P05 en corte',apoyo:'Apoyo pivotante P14',auto:'Auto de referencia'};
+ const caption={general:'',lateral:'Brazos P09 y P10 con rodillo P13',motor:'Husillo P04 y tuerca P05 en corte',apoyo:'Apoyo pivotante P14',auto:'Auto de referencia',portatil:'Ancho de los laterales'};
  let view='general',mode=reduce?'paused':'cycle',direction=1,t=.62,last=0,speed=1,camera=zero(),dirty=true,pose,viewer,canRender=true,raf=0;
+ const axisButtons=Array.from(document.querySelectorAll('[data-axle]'));
+ let axis='delantero',pivot=1,lower=0;
+ const portable=()=>view==='portatil',targetAngle=()=>+id('pivot').checked;
  const touch=new Map();
  let pointerTravel=0,dragOrigin=null,scale=1,lowCount=0,skipTime=0;
  const share=id('share'),sharing=id('sharing'),link=id('link');
  share.hidden=!['http:','https:'].includes(location.protocol);
  share.onclick=()=>{
   const hash=new URLSearchParams({vista:view,recorrido:String(Math.round(t*1000)),mov:mode==='paused'?'0':String(direction),vel:String(speed)});
+  if(view==='auto'){hash.set('eje',axis);hash.set('pivote',String(targetAngle()))}
+  if(portable()){hash.set('altura',String(Math.round(lower*1000)));hash.set('ciclo',mode==='cycle'?'1':'0')}
   for(const key in camera)hash.set(key,String(+camera[key].toFixed(4)));
   const url=new URL(location.href);url.hash=hash.toString();link.value=url.href;
   id('copied').textContent='';sharing.showModal();link.select();
@@ -766,11 +830,16 @@ async function displayLift(T,data,canvas,night=false,film=false){
   b.click();
   const num=(key,lo,hi,def)=>h.has(key)&&Number.isFinite(+h.get(key))?clamp(+h.get(key),lo,hi):def;
   t=num('recorrido',0,1000,620)/1000;
+  if(view==='auto'){
+   setAxis(h.get('eje')==='trasero'?'trasero':'delantero');
+   id('pivot').checked=h.get('pivote')!=='0';pivot=targetAngle();
+  }
+  if(portable()){lower=num('altura',0,1000,0)/1000;if(lower>0)t=1;recenter()}
   const dir=num('mov',-1,1,1);direction=dir<0?-1:1;
   const rate=num('vel',.25,2,1);speed=[.25,.5,1,2].includes(rate)?rate:1;id('speed').value=speed;
   for(const key of ['px','py','pz'])camera[key]=num(key,-5000,5000,0);
   camera.yaw=num('yaw',-1e4,1e4,0);camera.elev=num('elev',-1,1.46,0);camera.zoom=num('zoom',.18,2.4,1);
-  skipTime=0;setMode(!dir||reduce?'paused':'cycle');
+  skipTime=0;setMode(!dir||reduce?'paused':portable()&&h.get('ciclo')==='0'?(dir>0?'up':'down'):'cycle');
  }
  if(!document.fullscreenEnabled)id('fullscreen').hidden=true;
  id('fullscreen').onclick=async()=>{
@@ -782,7 +851,7 @@ async function displayLift(T,data,canvas,night=false,film=false){
  });
  function beginMovie(){
   if(movie.showModal){movie.showModal();video.play().catch(()=>{});}
-  else location.href='assets/elevador.mp4';
+  else location.href='/elevador/assets/elevador.mp4';
  }
  id('openVideo').onclick=beginMovie;
  id('closeVideo').onclick=()=>movie.close();
@@ -790,7 +859,7 @@ async function displayLift(T,data,canvas,night=false,film=false){
  movie.addEventListener('click',e=>{if(e.target===movie)movie.close()});
  const fallback=msg=>{
   canRender=false;id('loader').hidden=false;id('loadingText').textContent=msg;id('alternative').hidden=false;
-  document.querySelectorAll('#controls button,#controls input,#controls select').forEach(s=>s.disabled=true);
+  document.querySelectorAll('#controls button,#controls input,#controls select,#carSettings button,#carSettings input').forEach(s=>s.disabled=true);
  };
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('Se interrumpió la vista 3D. Podés seguir viendo el video.')});
  canvas.addEventListener('webglcontextrestored',()=>location.reload());
@@ -815,28 +884,36 @@ async function displayLift(T,data,canvas,night=false,film=false){
   id('down').disabled=t<.00001;id('up').disabled=t>.99999;
  }
  function draw(){
-  pose=viewer.pose(t,view,null,camera);
+  pose=viewer.pose(portable()?lower:t,view,null,{...camera,axis,pivot,fold:portable()?1-t:0});
   refresh();dirty=false;
+ }
+ function step(x,dir,tick){
+  const phase=clamp(Math.acos(clamp(1-2*x,-1,1))/Math.PI+dir*tick,0,1);
+  return .5-.5*Math.cos(phase*Math.PI);
  }
  function loop(stamp){
   raf=0;if(!canRender||movie.open||sharing.open||document.hidden)return;
   const lag=last?stamp-last:0,dt=Math.min(100,lag)/1000;last=stamp;
+  if(view==='auto'&&pivot!==targetAngle()){
+   pivot=reduce?targetAngle():step(pivot,targetAngle()?1:-1,dt/.66);dirty=true;
+  }
   if(mode!=='paused'){
    if(lag>60&&lag<350)lowCount++;else lowCount=Math.max(0,lowCount-1);
    if(lowCount>=12&&scale>.58){scale*=.8;lowCount=0;resize()}
    if(skipTime>0)skipTime-=dt*speed;
-   else{
-    let phase=Math.acos(clamp(1-2*t,-1,1))/Math.PI;
-    phase=clamp(phase+direction*speed*dt/5.65,0,1);
-    t=.5-.5*Math.cos(phase*Math.PI);
-    if((phase>=1&&direction===1)||(phase<=0&&direction===-1)){
+   else if(portable()&&lower>0){
+    lower=step(lower,-1,speed*dt/2.6);dirty=true;
+    if(lower===0){skipTime=.25;id('caption').textContent=caption.portatil}
+   }else{
+    t=step(t,direction,speed*dt/(portable()?3.1:5.65));
+    if((t>=1&&direction===1)||(t<=0&&direction===-1)){
      direction*=-1;if(mode==='cycle')skipTime=.75;else setMode('paused');
     }
     dirty=true;
    }
   }
   if(dirty)draw();
-  if(mode!=='paused'&&!raf)raf=requestAnimationFrame(loop);
+  if((mode!=='paused'||view==='auto'&&pivot!==targetAngle())&&!raf)raf=requestAnimationFrame(loop);
  }
  function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
@@ -857,12 +934,41 @@ async function displayLift(T,data,canvas,night=false,film=false){
   skipTime=0;setMode(mode==='paused'?'cycle':'paused');
  };
  id('speed').onchange=e=>speed=Number(e.target.value);
- pos.oninput=()=>{t=Number(pos.value)/1000;setMode('paused');refresh()};
+ pos.oninput=()=>{
+  if(portable()){lower=0;id('caption').textContent=caption.portatil}
+  t=Number(pos.value)/1000;setMode('paused');refresh();
+ };
  const hideHint=()=>id('hint').style.opacity='0';
- function recenter(){camera=zero();id('caption').textContent=caption[view];invalidate()}
+ function recenter(){camera=zero();id('caption').textContent=portable()&&lower>0?'Descenso previo al cierre':caption[view];invalidate()}
  id('recenter').onclick=recenter;
+ function setAxis(next){
+  axis=next;
+  axisButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.axle===axis)));
+  invalidate();
+ }
+ axisButtons.forEach(b=>b.onclick=()=>setAxis(b.dataset.axle));
+ id('pivot').onchange=invalidate;
+ function updateControls(){
+  const fold=portable();
+  id('carSettings').hidden=view!=='auto';
+  id('down').querySelector('span').textContent=fold?'Compactar':'Bajar';
+  id('up').querySelector('span').textContent=fold?'Abrir':'Subir';
+  id('down').querySelector('use').setAttribute('href',fold?'#inward':'#arrow');
+  id('up').querySelector('use').setAttribute('href',fold?'#outward':'#arrow');
+  document.querySelector('label[for="position"]').textContent=fold?'Apertura':'Recorrido';
+  pos.setAttribute('aria-label',fold?'Apertura de los laterales':'Posición del elevador');
+ }
  for(const b of buttons)b.onclick=()=>{
+  const before=portable();
   view=b.dataset.mode;buttons.forEach(k=>k.setAttribute('aria-pressed',k===b));
+  if(!before&&portable()){
+   lower=reduce?0:t;t=1;direction=-1;skipTime=0;
+   setMode(reduce?'paused':'down');
+  }else if(before&&!portable()){
+   t=lower;lower=0;direction=1;skipTime=0;setMode('paused');
+  }
+  if(view==='auto')pivot=targetAngle();
+  updateControls();
   recenter();if(view!=='general')hideHint();
  };
  function zoom(f){camera.zoom=clamp(camera.zoom*f,.18,2.4);hideHint();invalidate()}

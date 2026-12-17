@@ -7,19 +7,21 @@
   <meta name="description" content="Explorá el elevador de tijera en 3D, girá el conjunto y observá el movimiento de los apoyos, los brazos y la transmisión.">
   <meta property="og:title" content="Elevador de tijera · A00 rev. 2">
   <meta property="og:description" content="Modelo 3D interactivo y video del mecanismo de elevación.">
-  <meta property="og:image" content="assets/portada.jpg">
+  <meta property="og:image" content="/elevador/assets/portada.jpg">
   <title>Elevador de tijera · A00 rev. 2</title>
-  <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/visor.css">
-  <script src="assets/three.min.js" defer></script>
-  <script src="assets/conjunto.js" defer></script>
-  <script src="assets/visor.js" defer></script>
+  <link rel="icon" href="/elevador/assets/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/elevador/assets/visor.css">
+  <script src="/elevador/assets/three.min.js" defer></script>
+  <script src="/elevador/assets/conjunto.js" defer></script>
+  <script src="/elevador/assets/visor.js" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="inward" viewBox="0 0 24 24"><path d="M1 12h8M5 8l4 4-4 4M23 12h-8m4-4-4 4 4 4"/></symbol>
+    <symbol id="outward" viewBox="0 0 24 24"><path d="M10 12H2m4-4-4 4 4 4M14 12h8m-4-4 4 4-4 4"/></symbol>
     <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9 15 12 10 15Z" fill="currentColor"/></symbol>
     <symbol id="linkico" viewBox="0 0 24 24"><path d="m8 12-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6M16 12l2-2a4 4 0 0 0-6-6L8 8a4 4 0 0 0 0 6" transform="rotate(180 12 12)"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></symbol>
@@ -31,7 +33,7 @@
   </svg>
   <div id="viewer">
     <header>
-      <div class="identity"><img alt="" src="assets/icono.svg" width="38" height="38">
+      <div class="identity"><img alt="" src="/elevador/assets/icono.svg" width="38" height="38">
         <div><h1>Elevador de tijera</h1><p>A00 <span>·</span> REVISIÓN 2</p></div>
       </div>
       <div class="top-actions">
@@ -48,6 +50,7 @@
         <button data-mode="motor" aria-pressed="false">Husillo</button>
         <button data-mode="apoyo" aria-pressed="false">Apoyo</button>
         <button data-mode="auto" aria-pressed="false">Con auto</button>
+        <button data-mode="portatil" aria-pressed="false">Portátil</button>
       </nav>
       <div class="tools">
         <button id="plusZoom" title="Acercar" aria-label="Acercar"><svg><use href="#plus"/></svg></button>
@@ -56,13 +59,20 @@
       </div>
       <div class="mode-caption" role="status" id="caption"></div>
       <div id="hint"><svg><use href="#orbit"/></svg>Arrastrá para girar</div>
-      <div id="loader"><span id="loadingText">Cargando el modelo 3D…</span><a id="alternative" href="assets/elevador.mp4" hidden>Reproducir video</a></div>
+      <div id="loader"><span id="loadingText">Cargando el modelo 3D…</span><a id="alternative" href="/elevador/assets/elevador.mp4" hidden>Reproducir video</a></div>
     </main>
+    <section id="carSettings" aria-label="Apoyo del auto de referencia" hidden>
+      <div class="axle-choice" role="group" aria-label="Ubicar los apoyos cerca del eje">
+        <button data-axle="delantero" aria-pressed="true">Eje delantero</button>
+        <button data-axle="trasero" aria-pressed="false">Eje trasero</button>
+      </div>
+      <label for="pivot"><input type="checkbox" id="pivot" checked> Pivotear</label>
+    </section>
     <section id="controls" aria-label="Control del movimiento">
       <div class="transport">
-        <button id="down"><svg class="invert"><use href="#arrow"/></svg>Bajar</button>
+        <button id="down"><svg class="invert"><use href="#arrow"/></svg><span>Bajar</span></button>
         <button id="playback" aria-label="Pausar" title="Pausar"><svg><use href="#pause"/></svg></button>
-        <button id="up"><svg><use href="#arrow"/></svg>Subir</button>
+        <button id="up"><svg><use href="#arrow"/></svg><span>Subir</span></button>
       </div>
       <div class="travel">
         <div class="level"><label for="position">Recorrido</label><output for="position" id="amount">0 %</output></div>
@@ -70,13 +80,13 @@
       </div>
       <div class="rate">
         <label for="speed">Velocidad</label>
-        <select id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+        <select id="speed" aria-label="Velocidad"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
       </div>
     </section>
-    <footer>Movimiento ilustrativo. El recorrido y la velocidad no representan límites de uso.</footer>
+    <footer>Simulación ilustrativa. La posición de los apoyos y el recorrido requieren verificación técnica.</footer>
     <dialog id="movie" aria-label="Video del elevador">
-      <div class="movie-title"><strong>Elevador de tijera</strong><button id="closeVideo" aria-label="Cerrar video"><svg><use href="#cross"/></svg></button></div>
-      <video playsinline controls preload="none" poster="assets/portada.jpg" src="assets/elevador.mp4"></video>
+      <div class="movie-title"><strong>Video de referencia · versión anterior</strong><button id="closeVideo" aria-label="Cerrar video"><svg><use href="#cross"/></svg></button></div>
+      <video playsinline controls preload="none" poster="/elevador/assets/portada.jpg" src="/elevador/assets/elevador.mp4"></video>
     </dialog>
     <dialog id="sharing" aria-label="Compartir la vista">
       <div class="movie-title"><strong>Compartir esta vista</strong><button id="closeLink" aria-label="Cerrar"><svg><use href="#cross"/></svg></button></div>
@@ -86,7 +96,7 @@
         <p id="copied" role="status"></p>
       </div>
     </dialog>
-    <noscript><a href="assets/elevador.mp4">Ver el video del elevador</a></noscript>
+    <noscript><a href="/elevador/assets/elevador.mp4">Ver el video del elevador</a></noscript>
   </div>
 </body>
 </html>
