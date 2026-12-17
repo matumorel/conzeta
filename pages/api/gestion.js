@@ -3,9 +3,10 @@ import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
-import {Aviso,carpeta,archivos,catalogo,validar} from '../servidor/datos.mjs';
-import {verificar,modo,entrar,autenticar,salir,abrir,guardar} from '../servidor/almacen.mjs';
-import {exportar} from '../servidor/exportar.mjs';
+import {Aviso,carpeta,archivos,catalogo,validar} from '../../servidor/datos.mjs';
+import {verificar,modo,entrar,autenticar,salir,abrir,guardar} from '../../servidor/almacen.mjs';
+import {exportar} from '../../servidor/exportar.mjs';
+export const config = { api: { bodyParser: { sizeLimit: '1200kb' }, responseLimit: false } };
 const json=(res,obj,status=200)=>{
  res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(obj));
 };

@@ -1,0 +1,83 @@
+ELEVADOR DE AUTOS
+Consultas y pedidos de presupuesto
+
+Copiá el texto que sigue a cada encabezado. Si hay dos destinatarios, escribiles por separado. Los ZIP incluyen solo planos. Guardá la planilla de materiales para uso interno.
+
+
+1. INGENIERO MECÁNICO QUE HIZO EL DISEÑO
+Adjuntar «01 - Planos para cotizar corte.zip» para identificar la versión.
+
+Hola, estamos organizando las compras del elevador y el armado lo hacemos nosotros. ¿Me confirmás si estos planos son la última versión aprobada para fabricar? ¿Nos pasás el plano de conjunto, el despiece de los caños, la lista completa y las indicaciones de armado y control?
+
+• ¿Qué material y calidad corresponden a las chapas y a cada caño?
+• En P07 las ranuras miden 5 y 5,5 mm de ancho. ¿Esa diferencia es intencional?
+• Para la varilla de 7/8" con dos tuercas, esperamos tu plano del extremo torneado que calza en el reductor. ¿Podés incluir el largo y la especificación de la rosca? En la lista figura cuadrada y el aviso también menciona ACME. Te paso los datos de la caja comprada si te sirven.
+• ¿Qué medidas y especificaciones tienen que cumplir los dos rodillos?
+• ¿Qué capacidad de carga tiene el diseño y qué dispositivos de seguridad contempla? ¿Podemos coordinar con vos la revisión del armado y las pruebas antes de usarlo?
+
+
+2. METALÚRGICA MRAZ Y METALÚRGICA DEL PUERTO
+Adjuntar «01 - Planos para cotizar corte.zip».
+
+Hola, ¿me cotizan el material y el corte láser de 28 piezas de chapa de 4,75 mm según los seis DXF adjuntos? Son 2 P07, 4 P08, 4 P12, 2 P14, 4 P18 y 12 P19.
+
+¿También hacen plegado? Solo las dos P14 llevan dos pliegues por pieza, ambos hacia abajo a 90°, R8, según el PDF. Las dos líneas HIDDEN del DXF de P14 marcan los pliegues. ¿Me confirman que las excluyen del corte? Las otras 26 piezas son planas.
+
+Por favor, detallen material y calidad ofrecidos, corte y plegado por separado, total con IVA, plazo y opciones de retiro o envío. El material definitivo queda sujeto a confirmación del proyectista. Por ahora es solo presupuesto, sin autorización para fabricar. ¡Gracias!
+
+
+3. VLADIMIRSKY PARA CORTE LÁSER
+Adjuntar «01 - Planos para cotizar corte.zip».
+
+Hola, ¿me cotizan material y corte láser de 28 piezas de chapa de 4,75 mm, sin plegado? Son 2 P07, 4 P08, 4 P12, 2 P14, 4 P18 y 12 P19 según los DXF. Las dos P14 se entregarían planas. El PDF es solo de referencia. ¿Me confirman que las dos líneas HIDDEN de P14, que indican pliegues, quedan fuera del corte?
+
+¿Me pasan material y calidad ofrecidos, precio con IVA, plazo y opciones de retiro o envío? El material definitivo queda por confirmar. Es solo para cotizar, sin autorización para fabricar. ¡Gracias!
+
+
+4. MRAZ GABRIEL PARA PLEGADO POR SEPARADO
+Adjuntar «02 - Plegado P14.zip». Consultar si el corte se hace en otro taller.
+
+Hola, ¿reciben piezas cortadas en otro taller? Necesito cotizar solo el plegado de 2 piezas P14 de acero de 4,75 mm. Son dos pliegues por pieza, ambos hacia abajo a 90°, R8, según el PDF. El DXF va como referencia del desarrollo. La calidad del acero está por confirmar.
+
+Antes de encargar el corte, ¿pueden verificar si el desarrollo les sirve para ese plegado? ¿Me pasan el total con IVA por las dos piezas, plazo desde la recepción y dónde entregarlas y retirarlas? Por ahora es solo una consulta. ¡Gracias!
+
+
+5. VLADIMIRSKY PARA CAÑOS
+Sin adjuntos.
+
+Hola, ¿me cotizan por separado estos caños e indican qué material y calidad ofrecen?
+
+• Cuadrado de 50 × 50 mm, pared de 3,2 mm, un tramo de 6 m.
+• Redondo de 5/8", pared de 1,6 mm, un tramo de 1,5 m.
+• Redondo de 3/4", pared de 1,2 mm, un tramo de 450 mm (45 cm).
+• Redondo de 38,1 mm, pared de 3,2 mm, un tramo de 1,2 m.
+
+¿Venden los redondos fraccionados? ¿Me indican stock, precios con IVA, costo de fraccionado, plazo y opciones de retiro o envío? Es solo presupuesto, sin reservar ni cortar. ¡Gracias!
+
+
+6. SIDERCON Y FISA METAL PARA CAÑO CUADRADO
+Sin adjuntos.
+
+Hola, ¿me cotizan un tramo de 6 m de caño cuadrado de 50 × 50 mm con pared de 3,2 mm? ¿Qué material y calidad tienen? Necesito precio con IVA, disponibilidad, plazo y costo de envío o retiro. Por ahora es solo para comparar presupuestos. ¡Gracias!
+
+
+7. VARILLA CON DOS TUERCAS Y TORNEADO · EN ESPERA DEL PLANO
+No comprar. Esperar el plano del ingeniero. Después, consultar al mismo vendedor que aceptó el torneado y adjuntar solo ese plano por el canal acordado. El enlace de la planilla sirve como referencia.
+https://www.mercadolibre.com.ar/rosca-cuadrada-acme-de-78-c-2-tuercas/up/MLAU255859784?pdp_filters=item_id%3AMLA1178964890
+
+Hola, el ingeniero les consultó por Mercado Libre y le confirmaron que pueden entregar la varilla de 7/8" con el extremo ya torneado para encastrar en la caja reductora. Les paso el plano. ¿Me confirman si pueden respetar las medidas y tolerancias indicadas y si la rosca y las dos tuercas coinciden con lo especificado?
+
+¿Me pasan el precio de la varilla con las dos tuercas, el adicional del torneado, el total con IVA, el envío y el plazo de entrega? Es solo para presupuestar. Por favor, no inicien el trabajo todavía. ¡Gracias!
+
+
+8. MERCADO LIBRE PARA DOS RODILLOS
+Consulta en la publicación de la planilla, sin adjuntos.
+https://www.mercadolibre.com.ar/rodillo-estabilizador-porton-corredizo-nylon-doble-ruleman/p/MLA59566787?pdp_filters=item_id%3AMLA1555185665
+
+Hola, ¿me confirman si cada rodillo de nylon trae doble rulemán? ¿Qué diámetro exterior, ancho y diámetro interior para el eje tiene? ¿Tienen ficha técnica y capacidad de carga indicada por el fabricante? Necesito 2 unidades. ¿El precio publicado es por unidad o por par? ¿Me pasan el total por dos, stock y plazo de despacho? ¡Gracias!
+
+
+9. EQUIPO PROPIO DE ARMADO
+Compartir internamente junto con el plano de conjunto y el despiece vigentes cuando los confirme el ingeniero.
+
+Equipo, antes de cerrar las compras revisemos lo que ya tenemos, incluida la caja reductora. Definamos quién recibe y cuenta las piezas, quién prepara los caños según el despiece y quién coordina el armado con el ingeniero. Anotemos cualquier faltante, tarea que necesite apoyo externo y fecha posible de armado. Dejemos acordado quién va a revisar y ensayar el equipo antes de usarlo.

@@ -1,0 +1,682 @@
+{
+  "tasks": [
+    {
+      "id": "1.1",
+      "title": "Confirmar qué versión fabricar",
+      "owner": "Vos",
+      "contact": "Ingeniero mecánico",
+      "detail": "Pedir el plano de conjunto, el despiece de caños, la lista completa y las indicaciones de armado y control.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "1.2",
+      "title": "Cerrar las especificaciones",
+      "owner": "Ingeniero mecánico",
+      "contact": "Equipo propio",
+      "detail": "Confirmar calidades de chapa y caños, medidas de rodillos y si las ranuras de 5 y 5,5 mm de P07 son intencionales.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "1.3",
+      "title": "Preparar el plano de la varilla",
+      "owner": "Ingeniero mecánico",
+      "contact": "Vos",
+      "detail": "Incluir el extremo para el reductor comprado, las tolerancias, el largo, el perfil y el paso de rosca.",
+      "status": "En espera",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "1.4",
+      "title": "Revisar stock y asignar tareas",
+      "owner": "Vos",
+      "contact": "Equipo propio",
+      "detail": "Ubicar la caja ya comprada. Definir quién recibe, prepara los caños y coordina el armado y la revisión técnica.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "2.1",
+      "title": "Pedir dos ofertas integrales",
+      "owner": "Vos",
+      "contact": "Metalúrgica Mraz y Metalúrgica del Puerto",
+      "detail": "Enviar el ZIP 01 por separado. Pedir material, corte y plegado de P14. Confirmar si hacen ambos trabajos.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "2.2",
+      "title": "Cotizar solo el corte",
+      "owner": "Vos",
+      "contact": "Vladimirsky",
+      "detail": "Enviar el ZIP 01. Pedir material y corte de las 28 piezas. Las líneas HIDDEN de P14 quedan fuera del corte.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "2.3",
+      "title": "Cotizar el plegado separado",
+      "owner": "Vos",
+      "contact": "Mraz Gabriel",
+      "detail": "Enviar el ZIP 02. Confirmar que recibe piezas de otro taller y acepta el desarrollo antes de encargar el corte.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "2.4",
+      "title": "Cotizar los cuatro caños",
+      "owner": "Vos",
+      "contact": "Vladimirsky, Sidercon y Fisa Metal",
+      "detail": "Pedir los cuatro a Vladimirsky. Comparar el cuadrado con los otros dos. Para el redondo de 3/4″ rige el largo de 450 mm.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "2.5",
+      "title": "Consultar por dos rodillos",
+      "owner": "Vos",
+      "contact": "Vendedor de Mercado Libre",
+      "detail": "Pedir ficha, medidas, precio del par y entrega. Comparar la ficha con lo que indique el ingeniero.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "2.6",
+      "title": "Cotizar la varilla torneada",
+      "owner": "Vos",
+      "contact": "Mismo vendedor que consultó el ingeniero",
+      "detail": "Enviar el plano de 1.3 y pedir el precio total con las dos tuercas y el extremo ya torneado. No comprar todavía.",
+      "status": "En espera",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "3.1",
+      "title": "Elegir corte y plegado",
+      "owner": "Vos",
+      "contact": "Ingeniero y talleres",
+      "detail": "Comparar totales con IVA, traslados y fechas. Acordar por escrito qué taller pliega y que no se cortan las líneas de pliegue.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "3.2",
+      "title": "Confirmar pedidos por rubro",
+      "owner": "Vos",
+      "contact": "Proveedores elegidos",
+      "detail": "Encargar solo los rubros con especificaciones y precio aprobados. Anotar plazos. Mantener la varilla fuera de esta compra.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "3.3",
+      "title": "Resolver la varilla por separado",
+      "owner": "Vos",
+      "contact": "Ingeniero y vendedor",
+      "detail": "Revisar plano, precio y compatibilidad con la caja. Esperar autorización de compra antes de hacer el pedido.",
+      "status": "En espera",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "4.1",
+      "title": "Coordinar el plegado de P14",
+      "owner": "Vos",
+      "contact": "Cortador y plegador",
+      "detail": "Si se contratan por separado, trasladar solo las dos P14. En ambos casos, pedir las dos terminadas según PDF.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "4.2",
+      "title": "Recibir y controlar el material",
+      "owner": "Equipo propio",
+      "contact": "Proveedores elegidos",
+      "detail": "Contar por código en Piezas. Revisar medidas, materiales y estado. Separar diferencias y reclamar antes del armado.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "5.1",
+      "title": "Organizar el armado interno",
+      "owner": "Equipo propio",
+      "contact": "Ingeniero mecánico",
+      "detail": "Cruzar lo recibido con la lista completa. Definir tareas, insumos y controles según el plano de conjunto aprobado.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "5.2",
+      "title": "Armar y registrar los controles",
+      "owner": "Equipo propio",
+      "contact": "Ingeniero mecánico",
+      "detail": "Seguir la documentación del ingeniero. Consultar cualquier diferencia antes de modificar una pieza o continuar.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    },
+    {
+      "id": "5.3",
+      "title": "Revisar y ensayar antes del uso",
+      "owner": "Personal competente",
+      "contact": "Equipo e ingeniero",
+      "detail": "Coordinar la revisión y los ensayos antes del primer uso. Registrar resultados, correcciones y conformidad técnica.",
+      "status": "Pendiente",
+      "date": "",
+      "notes": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "P07",
+      "name": "Placa NEMA",
+      "qty": 2,
+      "unit": "piezas",
+      "spec": "Corte plano",
+      "supplier": "Taller de corte",
+      "detail": "Consultar si ambas ranuras deben tener anchos diferentes (5 y 5,5 mm).",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "P08",
+      "name": "Placa soporte ojal",
+      "qty": 4,
+      "unit": "piezas",
+      "spec": "Corte plano",
+      "supplier": "Taller de corte",
+      "detail": "Verificar el contorno y los orificios contra el DXF.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "P12",
+      "name": "Placa rodillo",
+      "qty": 4,
+      "unit": "piezas",
+      "spec": "Corte plano",
+      "supplier": "Taller de corte",
+      "detail": "Controlar las placas contra el DXF y los rodillos especificados.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "P14",
+      "name": "Pivot",
+      "qty": 2,
+      "unit": "piezas",
+      "spec": "Corte y plegado",
+      "supplier": "Cortador y plegador",
+      "detail": "Contar una sola vez, ya plegadas. Dos pliegues por pieza hacia abajo a 90°, R8. No cortar las líneas HIDDEN.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "P18",
+      "name": "Vinculación",
+      "qty": 4,
+      "unit": "piezas",
+      "spec": "Corte plano",
+      "supplier": "Taller de corte",
+      "detail": "Comparar con el DXF. Entrega plana.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "P19",
+      "name": "Conector caño",
+      "qty": 12,
+      "unit": "piezas",
+      "spec": "Corte plano",
+      "supplier": "Taller de corte",
+      "detail": "Contar los 12 conectores y controlar contra el DXF.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "C1",
+      "name": "Cuadrado de 50 × 50 × 3,2 mm",
+      "qty": 1,
+      "unit": "tramo",
+      "spec": "6000 mm",
+      "supplier": "Vladimirsky, Sidercon o Fisa Metal",
+      "detail": "Una barra de 6 m. Confirmar despiece con el ingeniero antes de fraccionar.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "C2",
+      "name": "Redondo de 5/8″ × 1,6 mm",
+      "qty": 1,
+      "unit": "tramo",
+      "spec": "1500 mm",
+      "supplier": "Vladimirsky",
+      "detail": "Pedir 1,5 m fraccionado. Verificar espesor y largo.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "C3",
+      "name": "Redondo de 3/4″ × 1,2 mm",
+      "qty": 1,
+      "unit": "tramo",
+      "spec": "450 mm",
+      "supplier": "Vladimirsky",
+      "detail": "Largo corregido por el ingeniero. Pedir un tramo de 45 cm.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "C4",
+      "name": "Redondo de 38,1 × 3,2 mm",
+      "qty": 1,
+      "unit": "tramo",
+      "spec": "1200 mm",
+      "supplier": "Vladimirsky",
+      "detail": "Pedir 1,2 m fraccionado. Verificar espesor y largo.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "V1",
+      "name": "Varilla de 7/8″ con dos tuercas",
+      "qty": 1,
+      "unit": "juego",
+      "spec": "Según plano",
+      "supplier": "Vendedor consultado en Mercado Libre",
+      "detail": "No comprar todavía. Falta el plano del extremo torneado. Confirmar perfil de rosca, paso, largo y ajuste a la caja.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "R1",
+      "name": "Rodillo de portón con doble rulemán",
+      "qty": 2,
+      "unit": "unidades",
+      "spec": "Según ficha",
+      "supplier": "Mercado Libre",
+      "detail": "Validar dimensiones y ficha con el ingeniero. Confirmar que el precio cubra dos unidades.",
+      "received": null,
+      "notes": ""
+    },
+    {
+      "id": "CR",
+      "name": "Caja reductora",
+      "qty": 1,
+      "unit": "unidad",
+      "spec": "Ya comprada",
+      "supplier": "Stock propio",
+      "detail": "No volver a comprar. Ubicarla y cotejar modelo y acople con el plano del ingeniero.",
+      "received": null,
+      "notes": ""
+    }
+  ],
+  "quotes": [
+    {
+      "id": "Q01",
+      "category": "Chapa y corte",
+      "supplier": "Metalúrgica Mraz",
+      "scope": "Cotizar también el plegado de las dos P14.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": "Confirmar si pliega y quién provee la chapa."
+    },
+    {
+      "id": "Q02",
+      "category": "Chapa y corte",
+      "supplier": "Metalúrgica del Puerto",
+      "scope": "Cotizar también el plegado de las dos P14.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": "Confirmar si pliega y quién provee la chapa."
+    },
+    {
+      "id": "Q03",
+      "category": "Chapa y corte",
+      "supplier": "Vladimirsky y Mraz Gabriel",
+      "scope": "Vladimirsky corta. Pedir a Mraz Gabriel el plegado aparte.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": "Incluir traslado entre talleres y retiro final."
+    },
+    {
+      "id": "Q04",
+      "category": "Caño cuadrado",
+      "supplier": "Vladimirsky",
+      "scope": "C1 completo, una barra de 6 m.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": ""
+    },
+    {
+      "id": "Q05",
+      "category": "Caño cuadrado",
+      "supplier": "Sidercon",
+      "scope": "C1 completo, una barra de 6 m.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": ""
+    },
+    {
+      "id": "Q06",
+      "category": "Caño cuadrado",
+      "supplier": "Fisa Metal",
+      "scope": "C1 completo, una barra de 6 m.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": ""
+    },
+    {
+      "id": "Q07",
+      "category": "Caños redondos",
+      "supplier": "Vladimirsky",
+      "scope": "C2, C3 y C4 fraccionados. Incluir el costo de fraccionar.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": "Comprobar C3 de 450 mm."
+    },
+    {
+      "id": "Q08",
+      "category": "Rodillos",
+      "supplier": "Mercado Libre",
+      "scope": "R1, precio por los dos rodillos con doble rulemán.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "A consultar",
+      "notes": "Pedir ficha técnica."
+    },
+    {
+      "id": "Q09",
+      "category": "Varilla torneada",
+      "supplier": "Mercado Libre",
+      "scope": "V1 con dos tuercas. Separar el adicional del torneado.",
+      "base": null,
+      "extra": null,
+      "freight": null,
+      "date": "",
+      "status": "En espera",
+      "notes": "Falta el plano del ingeniero. No comprar."
+    }
+  ],
+  "messages": [
+    {
+      "id": "M01",
+      "title": "Ingeniero mecánico · revisión 2",
+      "instructions": "Para el ingeniero que diseñó el elevador. Adjuntá el conjunto A00 rev. 2 y los planos recibidos para identificar las versiones.",
+      "text": "Hola, ya tenemos el STEP A00 rev. 2 y vamos a hacer el armado nosotros. Antes de encargar los materiales, ¿nos confirmás si este conjunto y los seis DXF son los vigentes? ¿Nos pasás el despiece definitivo de caños, la lista completa de materiales y fijaciones, y las indicaciones de armado y control?\n\n• El STEP muestra dos husillos P04 de 500 mm y dos tuercas P05. En la lista figura una varilla de 7/8\" con dos tuercas. ¿De una varilla salen los dos husillos o hay que pedir dos? Esperamos el plano del torneado para cotizar con el vendedor de Mercado Libre. ¿Podés indicar el perfil, el paso y el largo de la rosca?\n• Vemos dos reductores en el conjunto. En la lista figura la caja comprada. ¿Cuántas unidades tenemos y cuántas faltan?\n• Aparecen dos refuerzos P15. ¿Cómo se obtienen? Si se cortan a láser, ¿nos pasás el DXF?\n• Anotamos tu corrección de 450 mm para el caño de 3/4\". El STEP muestra P22 de 910 mm y P23 de 900 mm. ¿Cómo corresponden a los tramos previstos de 5/8\" y 3/4\"? ¿Qué largos hay que pedir? ¿Están contemplados los cortes de las dos P06 de 600 mm?\n• ¿Qué calidad llevan la chapa y los caños? ¿Corresponden los 4,75 mm indicados en los DXF y el PDF? ¿Son intencionales las ranuras de 5 y 5,5 mm de P07?\n• ¿Qué especificaciones deben cumplir los dos rodillos? ¿Qué capacidad y dispositivos de seguridad contempla el diseño? ¿Coordinamos la revisión y las pruebas antes del primer uso?\n\nPor ahora solo estamos reuniendo presupuestos. ¡Gracias!",
+      "files": [
+        "step-a00",
+        "zip-corte"
+      ],
+      "url": ""
+    },
+    {
+      "id": "M02",
+      "title": "Mraz y Del Puerto · corte y plegado",
+      "instructions": "Escribí por separado a cada proveedor. Adjuntar «01 - Planos para cotizar corte.zip».",
+      "text": "Hola, ¿me cotizan el material y el corte láser de 28 piezas de chapa de 4,75 mm según los seis DXF adjuntos? Son 2 P07, 4 P08, 4 P12, 2 P14, 4 P18 y 12 P19.\n\n¿También hacen plegado? Solo las dos P14 llevan dos pliegues por pieza, ambos hacia abajo a 90°, R8, según el PDF. Las dos líneas HIDDEN del DXF de P14 marcan los pliegues. ¿Me confirman que las excluyen del corte? Las otras 26 piezas son planas.\n\nPor favor, detallen material y calidad ofrecidos, corte y plegado por separado, total con IVA, plazo y opciones de retiro o envío. El material definitivo queda sujeto a confirmación del proyectista. Por ahora es solo presupuesto, sin autorización para fabricar. ¡Gracias!",
+      "files": [
+        "zip-corte"
+      ],
+      "url": ""
+    },
+    {
+      "id": "M03",
+      "title": "Vladimirsky · corte láser",
+      "instructions": "Adjuntar «01 - Planos para cotizar corte.zip».",
+      "text": "Hola, ¿me cotizan material y corte láser de 28 piezas de chapa de 4,75 mm, sin plegado? Son 2 P07, 4 P08, 4 P12, 2 P14, 4 P18 y 12 P19 según los DXF. Las dos P14 se entregarían planas. El PDF es solo de referencia. ¿Me confirman que las dos líneas HIDDEN de P14, que indican pliegues, quedan fuera del corte?\n\n¿Me pasan material y calidad ofrecidos, precio con IVA, plazo y opciones de retiro o envío? El material definitivo queda por confirmar. Es solo para cotizar, sin autorización para fabricar. ¡Gracias!",
+      "files": [
+        "zip-corte"
+      ],
+      "url": ""
+    },
+    {
+      "id": "M04",
+      "title": "Mraz Gabriel · plegado de P14",
+      "instructions": "Adjuntar «02 - Plegado P14.zip». Consultar si el corte se hace en otro taller.",
+      "text": "Hola, ¿reciben piezas cortadas en otro taller? Necesito cotizar solo el plegado de 2 piezas P14 de acero de 4,75 mm. Son dos pliegues por pieza, ambos hacia abajo a 90°, R8, según el PDF. El DXF va como referencia del desarrollo. La calidad del acero está por confirmar.\n\nAntes de encargar el corte, ¿pueden verificar si el desarrollo les sirve para ese plegado? ¿Me pasan el total con IVA por las dos piezas, plazo desde la recepción y dónde entregarlas y retirarlas? Es solo una consulta de precio, sin autorización para plegar. ¡Gracias!",
+      "files": [
+        "zip-plegado"
+      ],
+      "url": ""
+    },
+    {
+      "id": "M05",
+      "title": "Vladimirsky · caños",
+      "instructions": "Sin adjuntos. Los largos son los de la lista con la corrección de 450 mm. Confirmá el despiece con el ingeniero antes de encargar.",
+      "text": "Hola, ¿me cotizan por separado estos caños e indican qué material y calidad ofrecen?\n\n• Cuadrado de 50 × 50 mm, pared de 3,2 mm, un tramo de 6 m.\n• Redondo de 5/8\", pared de 1,6 mm, un tramo de 1,5 m.\n• Redondo de 3/4\", pared de 1,2 mm, un tramo de 450 mm (45 cm).\n• Redondo de 38,1 mm, pared de 3,2 mm, un tramo de 1,2 m.\n\nLos largos están sujetos a revisión. ¿Venden los redondos fraccionados? ¿Me indican stock, precios con IVA, costo de fraccionado, plazo y opciones de retiro o envío? Es solo presupuesto, sin reservar ni cortar. ¡Gracias!",
+      "files": [],
+      "url": ""
+    },
+    {
+      "id": "M06",
+      "title": "Sidercon y Fisa Metal · caño cuadrado",
+      "instructions": "Escribí por separado a cada proveedor. Sin adjuntos.",
+      "text": "Hola, ¿me cotizan un tramo de 6 m de caño cuadrado de 50 × 50 mm con pared de 3,2 mm? ¿Qué material y calidad tienen? Necesito precio con IVA, disponibilidad, plazo y costo de envío o retiro. Por ahora es solo para comparar presupuestos. ¡Gracias!",
+      "files": [],
+      "url": ""
+    },
+    {
+      "id": "M07",
+      "title": "Mercado Libre · varilla y torneado",
+      "instructions": "En espera. No comprar. Confirmar con el ingeniero si se obtienen dos husillos de una varilla o se necesitan dos. Recién entonces adjuntar el plano de torneado al vendedor que él consultó.",
+      "text": "Hola, el ingeniero les consultó por Mercado Libre y le confirmaron que pueden entregar la varilla de 7/8\" con el extremo torneado para encastrar en la caja reductora. Les paso el plano. ¿Pueden respetar las medidas y tolerancias, el perfil y paso de rosca y la cantidad de husillos indicados? Necesitamos también las dos tuercas compatibles.\n\n¿Me cotizan el material y las tuercas, el adicional de corte y torneado, el total con IVA, el envío y el plazo de entrega? Es solo presupuesto. Por favor, no inicien ningún trabajo todavía. ¡Gracias!",
+      "files": [],
+      "url": "https://www.mercadolibre.com.ar/rosca-cuadrada-acme-de-78-c-2-tuercas/up/MLAU255859784?pdp_filters=item_id%3AMLA1178964890"
+    },
+    {
+      "id": "M08",
+      "title": "Mercado Libre · rodillos",
+      "instructions": "Consulta en la publicación de la planilla, sin adjuntos.",
+      "text": "Hola, ¿me confirman si cada rodillo de nylon trae doble rulemán? ¿Qué diámetro exterior, ancho y diámetro interior para el eje tiene? ¿Tienen ficha técnica y capacidad de carga indicada por el fabricante? Necesito 2 unidades. ¿El precio publicado es por unidad o por par? ¿Me pasan el total por dos, stock y plazo de despacho? ¡Gracias!",
+      "files": [],
+      "url": "https://www.mercadolibre.com.ar/rodillo-estabilizador-porton-corredizo-nylon-doble-ruleman/p/MLA59566787?pdp_filters=item_id%3AMLA1555185665"
+    },
+    {
+      "id": "M09",
+      "title": "Equipo propio · armado",
+      "instructions": "Compartir internamente el STEP una vez confirmada la revisión. Agregar el despiece cuando lo entregue el ingeniero.",
+      "text": "Equipo, antes de cerrar las compras revisemos lo que ya tenemos, incluidas las cajas reductoras. El STEP muestra dos y queremos confirmar cuántas ya tenemos. Definamos quién recibe y cuenta las piezas, quién prepara los caños según el despiece y quién coordina el armado con el ingeniero. Anotemos cualquier faltante, tarea que necesite apoyo externo y fecha posible de armado. Dejemos acordado quién va a revisar y ensayar el equipo antes de usarlo.",
+      "files": [
+        "step-a00"
+      ],
+      "url": ""
+    }
+  ],
+  "files": [
+    {
+      "id": "step-a00",
+      "name": "A00 Full assm rev2.STEP",
+      "category": "STEP",
+      "detail": "Conjunto A00, revisión 2. Modelo 3D con 76 componentes. Verificar las diferencias con la lista de compra antes de encargar.",
+      "bytes": 6661326,
+      "path": "step-a00.step"
+    },
+    {
+      "id": "zip-corte",
+      "name": "01 - Planos para cotizar corte.zip",
+      "category": "ZIP",
+      "detail": "Para pedir el corte de 28 piezas. Incluye seis DXF y el PDF de P14. Las dos líneas HIDDEN de P14 indican pliegues.",
+      "bytes": 76862,
+      "path": "zip-corte.zip"
+    },
+    {
+      "id": "zip-plegado",
+      "name": "02 - Plegado P14.zip",
+      "category": "ZIP",
+      "detail": "Para el taller que pliega las dos P14. Incluye el PDF y el DXF de referencia.",
+      "bytes": 55569,
+      "path": "zip-plegado.zip"
+    },
+    {
+      "id": "pdf-p14",
+      "name": "P14 Pivot support plate.pdf",
+      "category": "PDF",
+      "detail": "P14. Dos pliegues hacia abajo de 90° con radio de 8 mm por pieza. Cortar según el DXF.",
+      "bytes": 61486,
+      "path": "pdf-p14.pdf"
+    },
+    {
+      "id": "dxf-p07",
+      "name": "P07 Placa NEMA - ESPESOR 4.75 mm - CANT 2.DXF",
+      "category": "DXF",
+      "detail": "P07. Placa NEMA. 2 piezas de 4,75 mm. Corte plano.",
+      "bytes": 23347,
+      "path": "dxf-p07.dxf"
+    },
+    {
+      "id": "dxf-p08",
+      "name": "P08 Placa soporte ojal - ESPESOR 4.75 mm - CANT 4.DXF",
+      "category": "DXF",
+      "detail": "P08. Placa soporte ojal. 4 piezas de 4,75 mm. Corte plano.",
+      "bytes": 24671,
+      "path": "dxf-p08.dxf"
+    },
+    {
+      "id": "dxf-p12",
+      "name": "P12 Placa rodillo - ESPESOR 4.75 mm - CANT 4.DXF",
+      "category": "DXF",
+      "detail": "P12. Placa rodillo. 4 piezas de 4,75 mm. Corte plano.",
+      "bytes": 21411,
+      "path": "dxf-p12.dxf"
+    },
+    {
+      "id": "dxf-p14",
+      "name": "P14 Pivot - ESPESOR 4.75 mm - CANT 2.DXF",
+      "category": "DXF",
+      "detail": "P14. Pivot. 2 piezas de 4,75 mm. Excluir del corte las dos líneas HIDDEN de plegado.",
+      "bytes": 22822,
+      "path": "dxf-p14.dxf"
+    },
+    {
+      "id": "dxf-p18",
+      "name": "P18 Vinculacion - ESPESOR 4.75 mm - CANT 4.DXF",
+      "category": "DXF",
+      "detail": "P18. Vinculación. 4 piezas de 4,75 mm. Corte plano.",
+      "bytes": 20715,
+      "path": "dxf-p18.dxf"
+    },
+    {
+      "id": "dxf-p19",
+      "name": "P19 Conector caño - ESPESOR 4.75 mm - CANT 12.DXF",
+      "category": "DXF",
+      "detail": "P19. Conector caño. 12 piezas de 4,75 mm. Corte plano.",
+      "bytes": 22189,
+      "path": "dxf-p19.dxf"
+    },
+    {
+      "id": "xlsx-gestion",
+      "name": "Gestión del elevador.xlsx",
+      "category": "Excel",
+      "detail": "Registro inicial de tareas, recepción y presupuestos. Las modificaciones del panel se guardan por separado.",
+      "bytes": 15996,
+      "path": "xlsx-gestion.xlsx"
+    },
+    {
+      "id": "xlsx-origen",
+      "name": "LISTA DE MATERIALES.xlsx",
+      "category": "Excel",
+      "detail": "Lista original con proveedores y enlaces. Para C3 rige la corrección de 450 mm indicada por el ingeniero.",
+      "bytes": 11154,
+      "path": "xlsx-origen.xlsx"
+    },
+    {
+      "id": "txt-mensajes",
+      "name": "Mensajes para cotizar.txt",
+      "category": "TXT",
+      "detail": "Nueve borradores anteriores al cotejo del STEP. Para las consultas actualizadas usá la sección Mensajes.",
+      "bytes": 6304,
+      "path": "txt-mensajes.txt"
+    },
+    {
+      "id": "zip-origen",
+      "name": "DXF.zip",
+      "category": "ZIP",
+      "detail": "Paquete original de uso interno. Incluye planos y la lista de materiales con notas de proveedores. Usar los ZIP de corte o plegado para cotizar.",
+      "bytes": 86368,
+      "path": "zip-origen.zip"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "A01",
+      "title": "P04 y P05 · confirmar cuántas varillas comprar",
+      "detail": "El conjunto tiene dos husillos de 500 mm y dos tuercas. La lista indica una varilla con dos tuercas. Preguntá si de una varilla salen ambos husillos. Esperá el plano de torneado para cotizar con el vendedor que consultó el ingeniero.",
+      "status": "Pendiente",
+      "notes": ""
+    },
+    {
+      "id": "A02",
+      "title": "Reductores · revisar el stock",
+      "detail": "El STEP muestra un reductor por lateral. La planilla indica que la caja ya se compró. Verificá la cantidad disponible y el modelo antes de definir si falta alguna unidad.",
+      "status": "Pendiente",
+      "notes": ""
+    },
+    {
+      "id": "A03",
+      "title": "P15 · faltan las indicaciones para los dos refuerzos",
+      "detail": "Hay dos P15 en el conjunto y ningún DXF de esa pieza en el ZIP. Consultá si requieren plano propio o se preparan en el taller. Las 28 piezas de la consulta de corte corresponden a los seis DXF disponibles.",
+      "status": "Pendiente",
+      "notes": ""
+    },
+    {
+      "id": "A04",
+      "title": "P22 y P23 · confirmar los largos de los caños",
+      "detail": "La lista prevé 1500 mm de 5/8″ y la corrección del ingeniero fija 450 mm de 3/4″. En el STEP, P22 mide 910 mm y P23 mide 900 mm. Pedí que el ingeniero confirme la correspondencia y el despiece vigente antes de comprar.",
+      "status": "Pendiente",
+      "notes": ""
+    },
+    {
+      "id": "A05",
+      "title": "P06 y caño cuadrado · confirmar el despiece",
+      "detail": "Las dos P06 miden 600 mm cada una en el STEP. La lista prevé 1200 mm en total. Los tramos cuadrados P09, P10, P20 y P21 suman 5940 mm frente a una barra de 6000 mm. Verificá con el ingeniero si están contempladas las pérdidas por corte.",
+      "status": "Pendiente",
+      "notes": ""
+    },
+    {
+      "id": "A06",
+      "title": "Chapas y ranuras · validar la versión de corte",
+      "detail": "Los DXF y el PDF de P14 indican 4,75 mm. El modelo representa varias placas de 4,8 mm. Confirmá la calidad de chapa y el espesor nominal con el ingeniero, además de los anchos de 5 y 5,5 mm en P07. Pedí al cortador que excluya del corte ambas líneas HIDDEN de P14.",
+      "status": "Pendiente",
+      "notes": ""
+    }
+  ]
+}
