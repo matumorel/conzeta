@@ -164,19 +164,36 @@ function summary(){
   }
 }
 function draw(){
-  const next=filterProjects()
-  const current=new Map([...$('projects').children].map(item=>[item.dataset.id,item]))
-  const frag=document.createDocumentFragment()
+  const next=filterProjects(),container=$('projects')
+  const current=new Map([...container.children].map(item=>[item.dataset.id,item]))
+  const desired=[]
   for(const p of next){
     const old=current.get(p.id),state=JSON.stringify([review(p.id).status,review(p.id).star,score(review(p.id))])
-    if(old&&old.dataset.state===state){frag.append(old);continue}
-    const item=document.createElement('template')
-    item.innerHTML=card(p)
-    const el=item.content.firstElementChild
-    el.dataset.state=state
-    frag.append(el)
+    if(old){
+      if(old.dataset.state!==state){
+        const template=document.createElement('template')
+        template.innerHTML=card(p)
+        const updated=template.content.firstElementChild
+        old.innerHTML=updated.innerHTML
+        old.dataset.state=state
+        old.dataset.status=review(p.id).status
+      }
+      desired.push(old)
+      continue
+    }
+    const template=document.createElement('template')
+    template.innerHTML=card(p)
+    const item=template.content.firstElementChild
+    item.dataset.state=state
+    desired.push(item)
   }
-  $('projects').replaceChildren(frag)
+  let cursor=container.firstElementChild
+  for(const item of desired){
+    if(item===cursor){cursor=cursor.nextElementSibling;continue}
+    container.insertBefore(item,cursor)
+  }
+  const keep=new Set(desired)
+  for(const item of [...container.children])if(!keep.has(item))item.remove()
   shown=next
   summary()
 }
@@ -200,6 +217,7 @@ function resetFilters(onlyExtra=false){
   draw()
 }
 function change(id,action){
+  const scrollX=window.scrollX,scrollY=window.scrollY
   const p=byId.get(id),before=review(id),next={...before}
   if(action==='star'){
     if(before.status!=='ok')return
@@ -217,6 +235,7 @@ function change(id,action){
     notify(tag(id)+' · '+msg,()=>{reviews[id]=before;save();draw()})
     const trigger=document.querySelector(`article[data-id="${id}"] [data-act="${action}"]`)
     trigger?.focus({preventScroll:true})
+    window.scrollTo({left:scrollX,top:scrollY,behavior:'instant'})
   }
   if(next.status==='ok'&&action==='ok'&&(p.warning||p.reference||!images[id])){
     confirmAction('Verificá los permisos',`<p><b>${esc(p.title)}</b></p><p>${esc(p.warning||p.note)}</p><p>Confirmá que verificaste que el proyecto puede pasar a la selección. Las capturas siguen siendo privadas.</p>`,'Confirmar aprobación',commit)
